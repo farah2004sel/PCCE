@@ -1,0 +1,44 @@
+
+> cartecefront@0.0.0 build
+> ng build
+
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+
+./src/assets/css/bootstrap.min.css - Warning: Module Warning (from ./node_modules/postcss-loader/dist/cjs.js):
+(6:29521) from "autoprefixer" plugin: Replace color-adjust to print-color-adjust. The color-adjust shorthand is currently deprecated.
+
+Code:
+  color-adjust:exact
+
+
+Warning: C:/Users/HP/Desktop/CarteCommercantEtranger-main/cartece-main/src/app/features/admin/dashboard/dashboard.component.css exceeded maximum budget. Budget 2.00 kB was not met by 1.64 kB with a total of 3.64 kB.
+
+Warning: C:/Users/HP/Desktop/CarteCommercantEtranger-main/cartece-main/src/app/features/auth/forget-password/forget-password.component.css exceeded maximum budget. Budget 2.00 kB was not met by 1.71 kB with a total of 3.71 kB.
+
+Warning: C:/Users/HP/Desktop/CarteCommercantEtranger-main/cartece-main/src/app/features/auth/login/login.component.css exceeded maximum budget. Budget 2.00 kB was not met by 49 bytes with a total of 2.05 kB.
+
+Warning: C:/Users/HP/Desktop/CarteCommercantEtranger-main/cartece-main/src/app/features/auth/register/register.component.css exceeded maximum budget. Budget 2.00 kB was not met by 952 bytes with a total of 2.93 kB.
+
+Warning: C:/Users/HP/Desktop/CarteCommercantEtranger-main/cartece-main/src/app/features/auth/verify-email/verify-email.component.css exceeded maximum budget. Budget 2.00 kB was not met by 1.49 kB with a total of 3.49 kB.
+
+Warning: C:/Users/HP/Desktop/CarteCommercantEtranger-main/cartece-main/src/app/features/merchant/dashboard/dashboard.component.css exceeded maximum budget. Budget 2.00 kB was not met by 1.76 kB with a total of 3.76 kB.
+
+Warning: C:\Users\HP\Desktop\CarteCommercantEtranger-main\cartece-main\src\app\shared\local-storage.service.ts depends on 'crypto-js'. CommonJS or AMD dependencies can cause optimization bailouts.
+For more info see: https://angular.io/guide/build#configuring-commonjs-dependencies
+
+
+
+Error: src/app/features/merchant/request-list/request-list.component.ts:21:25 - error TS2554: Expected 1 arguments, but got 0.
+
+21     this.requestService.getAllRequests().subscribe(data => {
+                           ~~~~~~~~~~~~~~~~
+
+  src/app/core/services/request.service.ts:13:18
+    13   getAllRequests(userId: number): Observable<Request[]> {
+                        ~~~~~~~~~~~~~~
+    An argument for 'userId' was not provided.
+
+
+

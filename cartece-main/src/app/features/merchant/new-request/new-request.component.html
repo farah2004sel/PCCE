@@ -1,0 +1,88 @@
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden animate__animated animate__fadeIn">
+  <div class="card-header bg-dark-merchant text-white p-4 border-0" style="background: #2d2d35;">
+    <div class="d-flex align-items-center gap-3">
+      <div class="icon-circle bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: #ff4d29 !important;">
+        <i class='bx bx-plus-circle fs-3'></i>
+      </div>
+      <div>
+        <h3 class="fw-bold mb-0 text-white">Nouvelle Demande de Carte</h3>
+        <p class="mb-0 opacity-75 small text-white">Merci de remplir les détails de votre demande</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body p-4 p-md-5">
+    <div class="alert alert-info border-0 rounded-3 d-flex align-items-center gap-3 mb-5" style="background-color: #e3f2fd; color: #0d47a1;">
+      <i class='bx bx-info-circle fs-4'></i>
+      <p class="mb-0 small">Certains champs ont été pré-remplis automatiquement à partir de votre profil.</p>
+    </div>
+
+    <form (ngSubmit)="submitRequest()">
+      <!-- SECTION : INFORMATIONS PRE-REMPLIES -->
+      <div class="section-title mb-4">
+        <h5 class="fw-bold text-dark border-start border-danger border-4 ps-2">Informations d'Identité <small class="text-muted fw-normal">(Pré-remplies)</small></h5>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-muted">Nom et prénom / Dénomination</label>
+          <input type="text" class="form-control bg-light border-0 py-3" [value]="fullProfile?.societe || (profileData?.userFirstName || '') + ' ' + (profileData?.userLastName || '')" readonly>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-muted">Nationalité</label>
+          <input type="text" class="form-control bg-light border-0 py-3" [value]="nationalityName" readonly>
+        </div>
+        <div class="col-12">
+          <label class="form-label small fw-bold text-muted">Domicile / Siège social</label>
+          <textarea class="form-control bg-light border-0" rows="2" [value]="fullProfile?.address || ''" readonly></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION : DETAILS DE LA DEMANDE -->
+      <div class="section-title mb-4">
+        <h5 class="fw-bold text-dark border-start border-danger border-4 ps-2">Détails de la demande</h5>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-muted">Catégorie de la demande</label>
+          <select class="form-select bg-light border-0 py-3" [(ngModel)]="requestCategory" name="reqCat" (change)="onCategoryChange()">
+            <option value="physique">Personne physique</option>
+            <option value="morale">Personne morale</option>
+            <option value="marches">Marchés Publics</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label small fw-bold text-muted">Type de carte souhaitée</label>
+          <select class="form-select bg-light border-0 py-3" [(ngModel)]="cardType" name="cardType" (change)="onCategoryChange()">
+            <option value="Première demande">Première demande</option>
+            <option value="Renouvellement">Renouvellement</option>
+            <option value="Modification">Modification</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECTION : DOCUMENTS A FOURNIR -->
+      <div class="section-title mb-4">
+        <h5 class="fw-bold text-dark border-start border-danger border-4 ps-2">Documents Requis <small class="text-muted fw-normal">(Fichiers PDF uniquement)</small></h5>
+      </div>
+      
+      <div class="row g-4 mb-5">
+        <div class="col-md-6" *ngFor="let doc of documents; let i = index">
+          <label class="form-label small fw-bold text-muted">{{ doc.label }} <span class="badge bg-secondary ms-1">{{ doc.category }}</span></label>
+          <input type="file" class="form-control bg-light border-0 py-3" accept=".pdf" (change)="onFileSelected($event, i)">
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 mt-5">
+        <button type="button" class="btn btn-light px-4 py-3 fw-bold rounded-3" (click)="cancel()">
+          Annuler
+        </button>
+        <button type="submit" class="btn btn-danger flex-grow-1 py-3 fw-bold rounded-3 shadow-sm" [disabled]="loading" style="background: #ff4d29; border: none;">
+          <span *ngIf="!loading">Soumettre la demande <i class='bx bx-send ms-2'></i></span>
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

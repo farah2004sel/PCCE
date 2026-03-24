@@ -1,0 +1,134 @@
+<div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 animate__animated animate__fadeIn">
+
+  <div class="text-center mb-5">
+    <div class="icon-circle bg-light-danger text-danger mx-auto mb-3 d-flex align-items-center justify-content-center border rounded-circle" style="width: 80px; height: 80px; background-color: #fcebea;">
+      <i class='bx bx-id-card fs-1'></i>
+    </div>
+    <h2 class="fw-bold">Profil Professionnel</h2>
+    <p class="text-muted small px-lg-5">
+      Ces informations seront enregistrées une seule fois et utilisées dans vos demandes ultérieures pour vous faire gagner du temps.
+    </p>
+  </div>
+
+  <form *ngIf="profileForm" [formGroup]="profileForm" (ngSubmit)="save()" class="row g-3">
+
+    <!-- Type personne -->
+    <div class="col-12 mb-3">
+      <label class="form-label small fw-bold text-muted">Type de personne</label>
+      <select class="form-select bg-light border-0 py-3" formControlName="typePersonne">
+        <option value="physique">Personne physique (résident)</option>
+        <option value="morale">Personne morale</option>
+        <option value="marches">Marchés Publics</option>
+      </select>
+    </div>
+
+    <!-- REPRÉSENTANT / NOM COMPLET -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted">
+        {{ profileForm.get('typePersonne')?.value === 'morale' ? 'Nom du représentant légal' : 'Nom complet' }}
+      </label>
+      <input type="text" formControlName="repName" class="form-control bg-light border-0 py-3" 
+             [placeholder]="profileForm.get('typePersonne')?.value === 'morale' ? 'Nom du représentant' : 'Nom complet'">
+    </div>
+
+    <!-- Nationalité -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted d-block">Nationalité</label>
+      <mat-form-field appearance="outline" class="w-100 mt-1">
+        <mat-select formControlName="nationaliteId" placeholder="Sélectionnez votre nationalité">
+          <mat-option *ngFor="let n of nationalites" [value]="n.id">
+            <img [src]="n.flagUrl" width="20" height="14" class="me-2">
+            {{ n.nom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- PERSONNE MORALE - SOCIETE -->
+    <div *ngIf="profileForm.get('typePersonne')?.value === 'morale'" class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted">Nom de l'entreprise</label>
+      <input type="text" formControlName="societe" class="form-control bg-light border-0 py-3" placeholder="Nom de l'entreprise">
+    </div>
+
+    <!-- PERSONNE MORALE - Forme juridique -->
+    <div *ngIf="profileForm.get('typePersonne')?.value === 'morale'" class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted">Forme juridique</label>
+      <input type="text" formControlName="legalForm" class="form-control bg-light border-0 py-3" placeholder="SARL, SA...">
+    </div>
+
+    <!-- Date naissance / création -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted">Date de naissance / de création</label>
+      <input type="date" formControlName="birthDate" class="form-control bg-light border-0 py-3">
+    </div>
+
+    <!-- Lieu naissance / création -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted">Lieu de naissance / de création</label>
+      <input type="text" formControlName="birthPlace" class="form-control bg-light border-0 py-3" placeholder="Ville, Pays">
+    </div>
+
+    <!-- Date résidence / début activité -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label small fw-bold text-muted">Date de début de résidence / d'activité en Tunisie</label>
+      <input type="date" formControlName="residenceDate" class="form-control bg-light border-0 py-3">
+    </div>
+
+
+    <!-- Adresse -->
+    <div class="col-12 mb-4">
+      <label class="form-label small fw-bold text-muted">Adresse professionnelle</label>
+      <textarea formControlName="address" class="form-control bg-light border-0" rows="3" placeholder="Numéro, Rue, Ville..."></textarea>
+    </div>
+
+    <!-- SECTIONS UPLOAD DOCUMENTS (PDF UNIQUEMENT) -->
+    <div class="col-12 mt-4 pt-4 border-top">
+      <h5 class="fw-bold mb-4">Documents requis <small class="text-muted fw-normal">(Format PDF uniquement)</small></h5>
+      
+      <!-- Physique -->
+      <div *ngIf="profileForm.value.typePersonne === 'physique'" class="row g-3">
+        <div class="col-md-6 mb-3">
+          <label class="form-label small fw-bold text-muted">Copie du passeport</label>
+          <input type="file" class="form-control bg-light border-0 py-2" accept="application/pdf" (change)="onFileSelected($event, 'passeport')">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label small fw-bold text-muted">Carte de séjour (si résident en Tunisie)</label>
+          <input type="file" class="form-control bg-light border-0 py-2" accept="application/pdf" (change)="onFileSelected($event, 'carteSejour')">
+        </div>
+      </div>
+
+      <!-- Morale -->
+      <div *ngIf="profileForm.value.typePersonne === 'morale'" class="row g-3">
+        <div class="col-md-4 mb-3">
+          <label class="form-label small fw-bold text-muted">Passeport du représentant légal</label>
+          <input type="file" class="form-control bg-light border-0 py-2" accept="application/pdf" (change)="onFileSelected($event, 'passeport')">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label small fw-bold text-muted">Passeports des associés</label>
+          <input type="file" class="form-control bg-light border-0 py-2" accept="application/pdf" (change)="onFileSelected($event, 'passeportsAssocies')">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label small fw-bold text-muted">Carte de séjour du rep. (si résident)</label>
+          <input type="file" class="form-control bg-light border-0 py-2" accept="application/pdf" (change)="onFileSelected($event, 'carteSejour')">
+        </div>
+      </div>
+
+      <!-- Marchés Publics -->
+      <div *ngIf="profileForm.value.typePersonne === 'marches'" class="row g-3">
+        <div class="col-md-12 mb-3">
+          <label class="form-label small fw-bold text-muted">Document d’identité du responsable (passeport ou équivalent)</label>
+          <input type="file" class="form-control bg-light border-0 py-2" accept="application/pdf" (change)="onFileSelected($event, 'infosResponsable')">
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-12 mt-4">
+      <button type="submit" class="btn btn-danger w-100 py-3 fw-bold rounded-3 shadow-sm" [disabled]="loading" style="background: #ff4d29; border: none;">
+        <span *ngIf="!loading">Enregistrer les données <i class='bx bx-check-double ms-2'></i></span>
+        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+      </button>
+    </div>
+
+  </form>
+</div>

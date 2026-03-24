@@ -1,0 +1,56 @@
+<div class="card border-0 shadow-sm rounded-4 p-4 animate__animated animate__fadeIn">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Mes Demandes</h2>
+    <button routerLink="/accueil/commercant/new-request" class="btn btn-danger rounded-pill px-4" style="background: #ff4d29; border: none;">
+      <i class="bx bx-plus me-1"></i> Nouvelle Demande
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th class="border-0 rounded-start">Référence</th>
+          <th class="border-0">Type</th>
+          <th class="border-0">Date</th>
+          <th class="border-0">Statut</th>
+          <th class="border-0 rounded-end text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let req of requests" class="border-bottom">
+          <td class="fw-bold text-dark">{{ req.reference }}</td>
+          <td>{{ req.type }}</td>
+          <td>{{ req.dateAdded | date:'dd/MM/yyyy' }}</td>
+
+          <td>
+            <span
+              class="badge px-3 py-2 rounded-pill"
+              [ngClass]="{
+                'bg-warning text-dark': req.status === 'En attente',
+                'bg-primary': req.status === 'Traitement',
+                'bg-success': req.status === 'Validé',
+                'bg-danger': req.status === 'Refusé'
+              }"
+            >
+              {{ req.status }}
+            </span>
+          </td>
+
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-secondary rounded-circle">
+              <i class="bx bx-show-alt"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="requests.length === 0">
+          <td colspan="5" class="text-center py-5 text-muted">
+            <i class="bx bx-folder-open display-4 mb-3 d-block opacity-25"></i>
+            Aucune demande trouvée.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

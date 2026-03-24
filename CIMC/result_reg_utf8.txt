@@ -1,0 +1,1 @@
+﻿{"timestamp":"2026-03-22T11:52:12.664+00:00","status":500,"error":"Internal Server Error","path":"/api/v1/auth/register"}

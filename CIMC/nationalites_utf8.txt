@@ -1,0 +1,1 @@
+﻿[{"id":12,"nom":"Alg├®rienne","code":"dz"},{"id":13,"nom":"Marocaine","code":"ma"},{"id":14,"nom":"Tunisienne","code":"tn"},{"id":15,"nom":"Fran├ºaise","code":"fr"},{"id":16,"nom":"Espagnole","code":"es"},{"id":17,"nom":"Italienne","code":"it"},{"id":18,"nom":"Libyenne","code":"ly"},{"id":19,"nom":"Mauritanienne","code":"mr"}]

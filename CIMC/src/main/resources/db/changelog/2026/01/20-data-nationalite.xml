@@ -1,0 +1,90 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    
+    <!-- This changeset was already applied with uppercase codes. Keeping it to avoid checksum errors. -->
+    <changeSet author="Antigravity" id="populate-nationalite-1">
+        <insert tableName="nationalite">
+            <column name="code" value="DZ"/>
+            <column name="nom" value="Algérienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="MA"/>
+            <column name="nom" value="Marocaine"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="TN"/>
+            <column name="nom" value="Tunisienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="FR"/>
+            <column name="nom" value="Française"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="ES"/>
+            <column name="nom" value="Espagnole"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="IT"/>
+            <column name="nom" value="Italienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="LY"/>
+            <column name="nom" value="Libyenne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="ML"/>
+            <column name="nom" value="Malienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="NE"/>
+            <column name="nom" value="Nigérienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="MR"/>
+            <column name="nom" value="Mauritanienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="SN"/>
+            <column name="nom" value="Sénégalaise"/>
+        </insert>
+    </changeSet>
+
+    <!-- Correcting data for frontend (lowercase codes) and removing missing flags -->
+    <changeSet author="Antigravity" id="populate-nationalite-2">
+        <delete tableName="nationalite"/>
+        <insert tableName="nationalite">
+            <column name="code" value="dz"/>
+            <column name="nom" value="Algérienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="ma"/>
+            <column name="nom" value="Marocaine"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="tn"/>
+            <column name="nom" value="Tunisienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="fr"/>
+            <column name="nom" value="Française"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="es"/>
+            <column name="nom" value="Espagnole"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="it"/>
+            <column name="nom" value="Italienne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="ly"/>
+            <column name="nom" value="Libyenne"/>
+        </insert>
+        <insert tableName="nationalite">
+            <column name="code" value="mr"/>
+            <column name="nom" value="Mauritanienne"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

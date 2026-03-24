@@ -1,0 +1,115 @@
+﻿curl.exe : * Host 
+localhost:8089 was 
+resolved.
+Au caractère Ligne:1 : 
+1
++ curl.exe -v -X 
+OPTIONS http://localhos
+t:8089/api/v1/auth/logi
+n -H "Or ...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (* Host localh   
+ ost:8089 was resol    
+ved.:String) [], R    
+emoteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % 
+Received % Xferd  
+Average Speed   Time   
+ Time     Time  Current
+                       
+          Dload  
+Upload   Total   Spent 
+   Left  Speed
+
+  0     0    0     0   
+ 0     0      0      0 
+--:--:-- --:--:-- 
+--:--:--     0*   
+Trying [::1]:8089...
+* Connected to 
+localhost (::1) port 
+8089
+* using HTTP/1.x
+> OPTIONS 
+/api/v1/auth/login 
+HTTP/1.1
+
+> Host: localhost:8089
+
+> User-Agent: 
+curl/8.14.1
+
+> Accept: */*
+
+> Origin: 
+http://localhost:4200
+
+> Access-Control-Reques
+t-Method: POST
+
+> 
+
+* Request completely 
+sent off
+< HTTP/1.1 200 
+
+< Vary: Origin
+
+< Vary: Access-Control-
+Request-Method
+
+< Vary: Access-Control-
+Request-Headers
+
+< Access-Control-Allow-
+Origin: *
+
+< Access-Control-Allow-
+Methods: GET,POST,PUT,D
+ELETE,OPTIONS
+
+< Access-Control-Expose
+-Headers: Authorization
+
+< X-Content-Type-Option
+s: nosniff
+
+< X-XSS-Protection: 0
+
+< Cache-Control: 
+no-cache, no-store, 
+max-age=0, 
+must-revalidate
+
+< Pragma: no-cache
+
+< Expires: 0
+
+< X-Frame-Options: DENY
+
+< Content-Length: 0
+
+< Date: Sun, 22 Mar 
+2026 12:09:00 GMT
+
+< 
+
+
+  0     0    0     0   
+ 0     0      0      0 
+--:--:-- --:--:-- 
+--:--:--     0
+* Connection #0 to 
+host localhost left 
+intact
